@@ -39,9 +39,9 @@ def rpc(sub, fn, danas=None, role='authenticated', **kw):
     args = ', '.join(f'{k} => {lit(v)}' for k, v in kw.items())
     pre = f"set role {role};"
     if sub:
-        pre += f" select set_config('request.jwt.claim.sub', '{sub}', false) \\g /dev/null\n"
+        pre += f" do $x$ begin perform set_config('request.jwt.claim.sub', '{sub}', false); end $x$;\n"
     if danas:
-        pre += f" select set_config('psih.danas_test', '{danas}', false) \\g /dev/null\n"
+        pre += f" do $x$ begin perform set_config('psih.danas_test', '{danas}', false); end $x$;\n"
     rc, out, err = psql(pre + f"\nselect public.{fn}({args});")
     if rc != 0:
         return None, err

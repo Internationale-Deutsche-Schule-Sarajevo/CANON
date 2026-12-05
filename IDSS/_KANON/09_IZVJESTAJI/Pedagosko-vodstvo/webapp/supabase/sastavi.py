@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Sastavlja zbirne SQL datoteke iz pojedinačnih (revizija 05.12.2026.):
-  ALL_001-006.sql  — cijela šema za novu bazu (001 → 006), za SQL Editor ili testove;
+  ALL_001-008.sql  — cijela šema za novu bazu (001 → 008), za SQL Editor ili testove;
   005_povrat.sql   — povrat migracije 005: ponovo primjenjuje definicije i prava iz 002–004.
 Upotreba: python supabase/sastavi.py   (piše LF krajeve redova na svakom sistemu)."""
 import os
@@ -18,8 +18,8 @@ def pisi(f, tekst):
     print('OK', f, len(tekst.encode('utf-8')), 'bajtova')
 
 
-pisi('ALL_001-006.sql', '\n'.join(citaj(f) for f in
-     ['001_osnova.sql', '002_rpc.sql', '003_sigurnost.sql', '004_public_rpc.sql', '005_sigurnost_kpi.sql', '006_direktor_sva_prava.sql']))
+pisi('ALL_001-008.sql', '\n'.join(citaj(f) for f in
+     ['001_osnova.sql', '002_rpc.sql', '003_sigurnost.sql', '004_public_rpc.sql', '005_sigurnost_kpi.sql', '006_direktor_sva_prava.sql', '007_zastita_i_provjera.sql', '008_kalendar.sql']))
 
 ZAGLAVLJE = """-- =====================================================================
 -- IDSS Pedagoško vodstvo — POVRAT migracije 005 (generisano: supabase/sastavi.py)

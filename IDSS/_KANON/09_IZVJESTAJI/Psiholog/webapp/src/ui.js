@@ -123,6 +123,7 @@ const UI = (() => {
     const nav = [];
     nav.push(h('a', { href: '#/', 'data-ruta': 'pocetna' }, ko.uloga === 'direktor' ? 'Pregled' : 'Moj izvještaj'));
     nav.push(h('a', { href: '#/arhiva', 'data-ruta': 'arhiva' }, 'Arhiva'));
+    nav.push(h('a', { href: '#/kalendar', 'data-ruta': 'kalendar' }, 'Školski kalendar'));
     nav.push(h('a', { href: '#/bodovi', 'data-ruta': 'bodovi' }, 'Kako se boduje'));
     const logo = h('img', { src: 'https://idss.edu.ba/wp-content/uploads/2024/03/logo_white.png', alt: 'IDSS — Internationale Deutsche Schule Sarajevo', onerror: e => { e.target.style.display = 'none'; } });
     const root = h('div', {},
@@ -160,6 +161,7 @@ const UI = (() => {
     let naziv = 'IDSS Psiholog';
     try {
       if (dijelovi[0] === 'arhiva') { oznaciNav('arhiva'); naziv = 'Arhiva'; await arhiva(g); }
+      else if (dijelovi[0] === 'kalendar') { oznaciNav('kalendar'); naziv = 'Školski kalendar'; await skolskiKalendar(g); }
       else if (dijelovi[0] === 'bodovi') { oznaciNav('bodovi'); naziv = 'Kako se boduje'; pravila(g); }
       else if (dijelovi[0] === 'novi') { oznaciNav('pocetna'); await novi(g, +dijelovi[1], +dijelovi[2]); return; }
       else if (dijelovi[0] === 'izvjestaj' && dijelovi[1]) { oznaciNav('pocetna'); naziv = 'Izvještaj'; await U.izvjestaj(g, dijelovi[1], dijelovi[2]); }
@@ -285,6 +287,15 @@ const UI = (() => {
         : h('div', { class: 'prazno' }, h('strong', {}, 'Još nema podnesenih izvještaja'), '')));
     g.appendChild(h('p', { class: 'sitno', style: 'color:var(--ink2)' }, '* Privremeni bodovi: konačni iznos se utvrđuje odobrenjem i ocjenom direktora.'));
     const ai = U.aiKartica && U.aiKartica(); if (ai) g.appendChild(ai);
+  }
+
+  /* ---------- školski kalendar (IDSS i IDSS predškolska grupa; odluka direktora 05.12.2026.) ---------- */
+  async function skolskiKalendar(g) {
+    const r = await Api.skolskiKalendar();
+    if (!r.ok) { prazni(g); g.appendChild(greskaEkran(r, ruta)); return; }
+    prazni(g);
+    const omot = h('section', { class: 'kartica skolski-kalendar' }); g.appendChild(omot);
+    SkolskiKalendar.prikazi(omot, r);
   }
 
   /* ---------- arhiva ---------- */

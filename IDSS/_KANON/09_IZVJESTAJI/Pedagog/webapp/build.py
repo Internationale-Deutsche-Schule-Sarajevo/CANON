@@ -12,12 +12,12 @@ import pathlib, hashlib, base64, json, argparse, sys
 r = pathlib.Path(__file__).parent; s = r / 'src'
 ap = argparse.ArgumentParser()
 ap.add_argument('--url'); ap.add_argument('--kljuc'); ap.add_argument('--out')
-ap.add_argument('--produkcija', action='store_true', help='isključuje probni (demo) ulaz u aplikaciji')
+ap.add_argument('--produkcija', action='store_true', help='oznaka produkcijskog builda (probni režim je uklonjen 05.12.2026., N-6)')
 ap.add_argument('--ai-email', help='jedini račun kojem se prikazuje kartica AI ocjene')
 a = ap.parse_args()
 if bool(a.url) != bool(a.kljuc): sys.exit('GREŠKA: --url i --kljuc se zadaju zajedno.')
 if not a.url and not a.out: sys.exit('GREŠKA: build bez --url/--kljuc mora imati --out (index.html se ne prepisuje bez produkcijske veze).')
-MODULI = ['logika.js', 'api.js', 'scena3d.js', 'ui_osnova.js', 'ui_izvjestaj.js', 'ui_stampa.js', 'ui_ai.js']
+MODULI = ['logika.js', 'api.js', 'kalendar_skola.js', 'scena3d.js', 'ui_osnova.js', 'ui_izvjestaj.js', 'ui_stampa.js', 'ui_ai.js']
 js = '\n'.join((s / f).read_text(encoding='utf-8') for f in MODULI)
 js = js.replace('</script', '<' + chr(92) + '/script')  # zatvaranje </script u JS-u
 oci = (s / 'oci.js').read_text(encoding='utf-8')

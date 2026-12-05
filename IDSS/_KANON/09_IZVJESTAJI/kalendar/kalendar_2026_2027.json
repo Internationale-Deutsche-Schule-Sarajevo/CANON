@@ -1,0 +1,825 @@
+{
+ "skolska_godina": "2026/2027",
+ "izvor": "IDSS_&_IMH_School_Calendar_2026-2027_FINAL.xlsx",
+ "stavke": [
+  {
+   "ustanova": "IDSS",
+   "od": "2026-09-01",
+   "do": "2026-09-01",
+   "vrsta": "VAZAN_DATUM",
+   "naziv": "Prvi dan škole",
+   "izvor": "First Day of School"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2026-09-25",
+   "do": "2026-09-25",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Roditeljski sastanak",
+   "izvor": "Parents Evening"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2026-10-03",
+   "do": "2026-10-03",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Dan njemačkog jedinstva",
+   "izvor": "German Unity Day"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2026-10-05",
+   "do": "2026-10-05",
+   "vrsta": "VAZAN_DATUM",
+   "naziv": "Svjetski dan učitelja",
+   "izvor": "World Teachers’ Day"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2026-10-19",
+   "do": "2026-10-23",
+   "vrsta": "RASPUST",
+   "naziv": "Jesenji raspust",
+   "izvor": "Holidays"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2026-10-31",
+   "do": "2026-10-31",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Halloween",
+   "izvor": "Halloween"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2026-11-11",
+   "do": "2026-11-11",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Laternenfest (povorka lampiona)",
+   "izvor": "Laternenfest"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2026-11-25",
+   "do": "2026-11-25",
+   "vrsta": "NERADNI",
+   "naziv": "Dan državnosti BiH",
+   "izvor": "Statehood Day BH"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2026-11-26",
+   "do": "2026-11-26",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Dan zahvalnosti",
+   "izvor": "Thanksgiving Day"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2026-12-11",
+   "do": "2026-12-11",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Zimska priredba",
+   "izvor": "Winter Celebration"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2026-12-21",
+   "do": "2027-01-08",
+   "vrsta": "RASPUST",
+   "naziv": "Zimski raspust",
+   "izvor": "Holidays"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2026-12-25",
+   "do": "2026-12-25",
+   "vrsta": "NERADNI",
+   "naziv": "Božić (katolički)",
+   "izvor": "Catholic Christmas Day"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-01-01",
+   "do": "2027-01-01",
+   "vrsta": "NERADNI",
+   "naziv": "Nova godina",
+   "izvor": "New Year's Day"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-01-07",
+   "do": "2027-01-07",
+   "vrsta": "NERADNI",
+   "naziv": "Božić (pravoslavni)",
+   "izvor": "Orthodox Christmas Day"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-01-29",
+   "do": "2027-01-29",
+   "vrsta": "VAZAN_DATUM",
+   "naziv": "Posljednji dan prvog polugodišta",
+   "izvor": "Last Day of First Semester"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-02-01",
+   "do": "2027-02-01",
+   "vrsta": "VAZAN_DATUM",
+   "naziv": "Prvi dan drugog polugodišta",
+   "izvor": "First Day of Second Semester"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-02-08",
+   "do": "2027-02-08",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Karneval",
+   "izvor": "Carnival"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-02-19",
+   "do": "2027-02-19",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Roditeljski sastanak",
+   "izvor": "Parents Evening"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-03-01",
+   "do": "2027-03-01",
+   "vrsta": "NERADNI",
+   "naziv": "Dan nezavisnosti BiH",
+   "izvor": "Independence Day BH"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-03-08",
+   "do": "2027-03-08",
+   "vrsta": "VAZAN_DATUM",
+   "naziv": "Dan žena",
+   "izvor": "Women's Day"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-03-09",
+   "do": "2027-03-09",
+   "vrsta": "NERADNI",
+   "naziv": "Ramazanski bajram",
+   "izvor": "Eid al-Fitr"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-03-22",
+   "do": "2027-03-25",
+   "vrsta": "PROJEKT",
+   "naziv": "Projektna sedmica",
+   "izvor": "Project Week"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-03-26",
+   "do": "2027-03-26",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Dan otvorenih vrata",
+   "izvor": "Open Day"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-03-28",
+   "do": "2027-03-28",
+   "vrsta": "NERADNI",
+   "naziv": "Uskrs (katolički)",
+   "izvor": "Catholic Easter"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-03-29",
+   "do": "2027-04-02",
+   "vrsta": "RASPUST",
+   "naziv": "Proljetni raspust",
+   "izvor": "Holidays"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-05-01",
+   "do": "2027-05-01",
+   "vrsta": "NERADNI",
+   "naziv": "Praznik rada",
+   "izvor": "Labor Day"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-05-02",
+   "do": "2027-05-02",
+   "vrsta": "NERADNI",
+   "naziv": "Praznik rada",
+   "izvor": "Labor Day"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-05-02",
+   "do": "2027-05-02",
+   "vrsta": "NERADNI",
+   "naziv": "Uskrs (pravoslavni)",
+   "izvor": "Orthodox Easter"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-05-03",
+   "do": "2027-05-03",
+   "vrsta": "NERADNI",
+   "naziv": "Praznik rada",
+   "izvor": "Labor Day"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-05-09",
+   "do": "2027-05-09",
+   "vrsta": "VAZAN_DATUM",
+   "naziv": "Majčin dan",
+   "izvor": "Mother's Day"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-05-14",
+   "do": "2027-05-14",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Dan čitanja",
+   "izvor": "Reading Day"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-05-16",
+   "do": "2027-05-16",
+   "vrsta": "NERADNI",
+   "naziv": "Kurban-bajram",
+   "izvor": "Eid al-Adha"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-05-17",
+   "do": "2027-05-17",
+   "vrsta": "NERADNI",
+   "naziv": "Kurban-bajram",
+   "izvor": "Eid al-Adha"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-06-04",
+   "do": "2027-06-04",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Sportski dan",
+   "izvor": "Sports Day"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-06-11",
+   "do": "2027-06-11",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Ljetni festival (Summerfest)",
+   "izvor": "Summerfest"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-06-21",
+   "do": "2027-06-21",
+   "vrsta": "VAZAN_DATUM",
+   "naziv": "Posljednji dan škole",
+   "izvor": "Last Day of School"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-06-22",
+   "do": "2027-08-31",
+   "vrsta": "RASPUST",
+   "naziv": "Ljetni raspust",
+   "izvor": "Holidays"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-08-02",
+   "do": "2027-08-06",
+   "vrsta": "PROJEKT",
+   "naziv": "Ljetna škola",
+   "izvor": "Summer School"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-08-09",
+   "do": "2027-08-13",
+   "vrsta": "PROJEKT",
+   "naziv": "Ljetna škola",
+   "izvor": "Summer School"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-08-18",
+   "do": "2027-08-20",
+   "vrsta": "NENASTAVNI",
+   "naziv": "Sedmica pripreme za školsku godinu",
+   "izvor": "Preparation week"
+  },
+  {
+   "ustanova": "IDSS",
+   "od": "2027-08-23",
+   "do": "2027-08-31",
+   "vrsta": "NENASTAVNI",
+   "naziv": "Sedmica pripreme za školsku godinu",
+   "izvor": "Preparation Week"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2026-09-25",
+   "do": "2026-09-25",
+   "vrsta": "NENASTAVNI",
+   "naziv": "Stručno usavršavanje osoblja (bez djece)",
+   "izvor": "Staff Training"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2026-09-28",
+   "do": "2026-09-28",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Roditeljski sastanak",
+   "izvor": "Parents Evening"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2026-10-03",
+   "do": "2026-10-03",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Dan njemačkog jedinstva",
+   "izvor": "German Unity Day"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2026-10-31",
+   "do": "2026-10-31",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Halloween",
+   "izvor": "Halloween"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2026-11-11",
+   "do": "2026-11-11",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Laternenfest (povorka lampiona)",
+   "izvor": "Laternenfest"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2026-11-25",
+   "do": "2026-11-25",
+   "vrsta": "NERADNI",
+   "naziv": "Dan državnosti BiH",
+   "izvor": "Statehood Day BH"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2026-11-26",
+   "do": "2026-11-26",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Dan zahvalnosti",
+   "izvor": "Thanksgiving Day"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2026-12-11",
+   "do": "2026-12-11",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Zimska priredba",
+   "izvor": "Winter Celebration"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2026-12-21",
+   "do": "2027-01-03",
+   "vrsta": "RASPUST",
+   "naziv": "Zimski raspust",
+   "izvor": "Holidays"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2026-12-25",
+   "do": "2026-12-25",
+   "vrsta": "NERADNI",
+   "naziv": "Božić (katolički)",
+   "izvor": "Catholic Christmas Day"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-01-01",
+   "do": "2027-01-01",
+   "vrsta": "NERADNI",
+   "naziv": "Nova godina",
+   "izvor": "New Year's Day"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-01-07",
+   "do": "2027-01-07",
+   "vrsta": "VAZAN_DATUM",
+   "naziv": "Božić (pravoslavni)",
+   "izvor": "Orthodox Christmas Day"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-02-08",
+   "do": "2027-02-08",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Karneval",
+   "izvor": "Carnival"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-02-22",
+   "do": "2027-02-22",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Roditeljski sastanak",
+   "izvor": "Parents Evening"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-03-01",
+   "do": "2027-03-01",
+   "vrsta": "NERADNI",
+   "naziv": "Dan nezavisnosti BiH",
+   "izvor": "Independence Day BH"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-03-08",
+   "do": "2027-03-08",
+   "vrsta": "VAZAN_DATUM",
+   "naziv": "Dan žena",
+   "izvor": "Women's Day"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-03-09",
+   "do": "2027-03-09",
+   "vrsta": "NERADNI",
+   "naziv": "Ramazanski bajram",
+   "izvor": "Eid al-Fitr"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-03-22",
+   "do": "2027-03-25",
+   "vrsta": "PROJEKT",
+   "naziv": "Projektna sedmica",
+   "izvor": "Project Week"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-03-26",
+   "do": "2027-03-26",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Dan otvorenih vrata",
+   "izvor": "Open Day"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-03-28",
+   "do": "2027-03-28",
+   "vrsta": "NERADNI",
+   "naziv": "Uskrs (katolički)",
+   "izvor": "Catholic Easter"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-03-29",
+   "do": "2027-04-02",
+   "vrsta": "RASPUST",
+   "naziv": "Proljetni raspust",
+   "izvor": "Holidays"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-04-16",
+   "do": "2027-04-16",
+   "vrsta": "NENASTAVNI",
+   "naziv": "Stručno usavršavanje osoblja (bez djece)",
+   "izvor": "Staff Training"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-05-01",
+   "do": "2027-05-01",
+   "vrsta": "NERADNI",
+   "naziv": "Praznik rada",
+   "izvor": "Labor Day"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-05-02",
+   "do": "2027-05-02",
+   "vrsta": "NERADNI",
+   "naziv": "Praznik rada",
+   "izvor": "Labor Day"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-05-02",
+   "do": "2027-05-02",
+   "vrsta": "NERADNI",
+   "naziv": "Uskrs (pravoslavni)",
+   "izvor": "Orthodox Easter"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-05-03",
+   "do": "2027-05-03",
+   "vrsta": "NERADNI",
+   "naziv": "Praznik rada",
+   "izvor": "Labor Day"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-05-09",
+   "do": "2027-05-09",
+   "vrsta": "VAZAN_DATUM",
+   "naziv": "Majčin dan",
+   "izvor": "Mother's Day"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-05-14",
+   "do": "2027-05-14",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Dan čitanja",
+   "izvor": "Reading Day"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-05-16",
+   "do": "2027-05-16",
+   "vrsta": "NERADNI",
+   "naziv": "Kurban-bajram",
+   "izvor": "Eid al-Adha"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-05-17",
+   "do": "2027-05-17",
+   "vrsta": "NERADNI",
+   "naziv": "Kurban-bajram",
+   "izvor": "Eid al-Adha"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-06-04",
+   "do": "2027-06-04",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Sportski dan",
+   "izvor": "Sports Day"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-06-11",
+   "do": "2027-06-11",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Ljetni festival (Summerfest)",
+   "izvor": "Summerfest"
+  },
+  {
+   "ustanova": "IDSS_PREDSKOLSKA",
+   "od": "2027-07-12",
+   "do": "2027-07-31",
+   "vrsta": "RASPUST",
+   "naziv": "Ljetni raspust",
+   "izvor": "Holidays"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2026-09-18",
+   "do": "2026-09-18",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Roditeljski sastanak",
+   "izvor": "Parents Evening"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2026-09-25",
+   "do": "2026-09-25",
+   "vrsta": "NENASTAVNI",
+   "naziv": "Stručno usavršavanje osoblja (bez djece)",
+   "izvor": "Staff Training"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2026-10-31",
+   "do": "2026-10-31",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Halloween",
+   "izvor": "Halloween"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2026-11-13",
+   "do": "2026-11-13",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Laternenfest (povorka lampiona)",
+   "izvor": "Laternenfest"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2026-11-25",
+   "do": "2026-11-25",
+   "vrsta": "NERADNI",
+   "naziv": "Dan državnosti BiH",
+   "izvor": "Statehood Day BH"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2026-11-26",
+   "do": "2026-11-26",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Dan zahvalnosti",
+   "izvor": "Thanksgiving Day"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2026-12-17",
+   "do": "2026-12-17",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Zimska priredba (jaslička grupa)",
+   "izvor": "Winter Celebration / Toddlers"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2026-12-18",
+   "do": "2026-12-18",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Zimska priredba (predškolci)",
+   "izvor": "Winter Celebration / Preschoolers"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2026-12-21",
+   "do": "2027-01-03",
+   "vrsta": "RASPUST",
+   "naziv": "Zimski raspust",
+   "izvor": "Holidays"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2026-12-25",
+   "do": "2026-12-25",
+   "vrsta": "NERADNI",
+   "naziv": "Božić (katolički)",
+   "izvor": "Catholic Christmas Day"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2027-01-01",
+   "do": "2027-01-01",
+   "vrsta": "NERADNI",
+   "naziv": "Nova godina",
+   "izvor": "New Year's Day"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2027-01-07",
+   "do": "2027-01-07",
+   "vrsta": "VAZAN_DATUM",
+   "naziv": "Božić (pravoslavni)",
+   "izvor": "Orthodox Christmas Day"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2027-02-08",
+   "do": "2027-02-08",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Karneval",
+   "izvor": "Carnival"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2027-03-01",
+   "do": "2027-03-01",
+   "vrsta": "NERADNI",
+   "naziv": "Dan nezavisnosti BiH",
+   "izvor": "Independence Day BH"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2027-03-08",
+   "do": "2027-03-08",
+   "vrsta": "VAZAN_DATUM",
+   "naziv": "Dan žena",
+   "izvor": "Women's Day"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2027-03-09",
+   "do": "2027-03-09",
+   "vrsta": "NERADNI",
+   "naziv": "Ramazanski bajram",
+   "izvor": "Eid al-Fitr"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2027-03-28",
+   "do": "2027-03-28",
+   "vrsta": "NERADNI",
+   "naziv": "Uskrs (katolički)",
+   "izvor": "Catholic Easter"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2027-03-29",
+   "do": "2027-04-02",
+   "vrsta": "RASPUST",
+   "naziv": "Proljetni raspust",
+   "izvor": "Holidays"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2027-04-16",
+   "do": "2027-04-16",
+   "vrsta": "NENASTAVNI",
+   "naziv": "Stručno usavršavanje osoblja (bez djece)",
+   "izvor": "Staff Training"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2027-05-01",
+   "do": "2027-05-01",
+   "vrsta": "NERADNI",
+   "naziv": "Praznik rada",
+   "izvor": "Labor Day"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2027-05-02",
+   "do": "2027-05-02",
+   "vrsta": "NERADNI",
+   "naziv": "Praznik rada",
+   "izvor": "Labor Day"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2027-05-02",
+   "do": "2027-05-02",
+   "vrsta": "NERADNI",
+   "naziv": "Uskrs (pravoslavni)",
+   "izvor": "Orthodox Easter"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2027-05-03",
+   "do": "2027-05-03",
+   "vrsta": "NERADNI",
+   "naziv": "Praznik rada",
+   "izvor": "Labor Day"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2027-05-09",
+   "do": "2027-05-09",
+   "vrsta": "VAZAN_DATUM",
+   "naziv": "Majčin dan",
+   "izvor": "Mother's Day"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2027-05-16",
+   "do": "2027-05-16",
+   "vrsta": "NERADNI",
+   "naziv": "Kurban-bajram",
+   "izvor": "Eid al-Adha"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2027-05-17",
+   "do": "2027-05-17",
+   "vrsta": "NERADNI",
+   "naziv": "Kurban-bajram",
+   "izvor": "Eid al-Adha"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2027-06-18",
+   "do": "2027-06-18",
+   "vrsta": "DOGADJAJ",
+   "naziv": "Ljetni festival (Summerfest)",
+   "izvor": "Summerfest"
+  },
+  {
+   "ustanova": "IMH",
+   "od": "2027-07-12",
+   "do": "2027-07-31",
+   "vrsta": "RASPUST",
+   "naziv": "Ljetni raspust",
+   "izvor": "Holidays"
+  }
+ ],
+ "napomene_o_izvoru": [
+  "IMH: 2026-12-18 je Fr, a u tabeli piše „Th“"
+ ]
+}

@@ -53,7 +53,7 @@ const L = (() => {
     ADMINISTRACIJA: 'Administracija/dokumentovanje', DRUGO: 'Drugo'
   };
 
-  const MJESECI = ['januar','februar','mart','april','maj','juni','juli','august','septembar','oktober','novembar','decembar'];
+  const MJESECI = ['januar','februar','mart','april','maj','juni','juli','august','septembar','oktobar','novembar','decembar'];
 
   /* Celine mjesečnog izvještaja A–N (mandat §5.3) */
   const SEKCIJE = [
@@ -137,7 +137,8 @@ const L = (() => {
 
   /* ---------- Datum i radni dani (prikaz; server je autoritet) ---------- */
   function noviDatum(d) { return d instanceof Date ? new Date(d) : new Date(d + 'T00:00:00'); }
-  function iso(d) { return d.toISOString().slice(0, 10); }
+  // lokalni kalendarski dan (ranije toISOString: u Sarajevu, UTC+1/+2, ponoć je davala prethodni dan — 05.12.2026.)
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function danOdmora(d) { const x = noviDatum(d); const dow = x.getDay(); return dow === 0 || dow === 6; }
   function jeNeradni(d, neradni) { const x = iso(noviDatum(d)); return (neradni || []).some(n => n.datum === x); }
   function prviRadni(poslije, neradni) {

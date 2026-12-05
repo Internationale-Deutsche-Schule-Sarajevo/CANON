@@ -588,3 +588,34 @@ td.ucinak{font-variant-numeric:tabular-nums;font-weight:700}
 .stavka.rok{background:var(--red-bg);color:var(--red);font-weight:700}
 @media (max-width:640px){.kal-mreza{gap:.25rem}.kal-dan{min-height:64px;padding:.2rem;font-size:.72rem}}
 @media print{.traka,.nav,.zaglavlje .dugmad,.dugme,.mali-dugme,.poruka{display:none!important}body{background:#fff;color:#000}.panel,.kpi-kartica{box-shadow:none;border:1px solid #999;break-inside:avoid}.panel h2,.panel,.kpi-kartica,.kal-dan,.stavka,.tabela th,.tabela td,.podnaslov,.cip,.upozorenje,.poruka,.izmjenjivo,.kpi-kartica .v{color:#000!important;background:#fff!important}}
+
+/* ---------- Školski kalendar (zajedničko za tri aplikacije; izvor: kalendar/kalendar_skola.css) ---------- */
+.sk-zaglavlje{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin-bottom:.5rem}
+.sk-zaglavlje h1{margin:0}
+.sk-filteri{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.sk-izbor{font:inherit;padding:.35rem .5rem;border-radius:8px;border:1px solid rgba(127,127,127,.45);background:transparent;color:inherit}
+.sk-izbor option{color:#111;background:#fff}
+.sk-kvacica{display:inline-flex;align-items:center;gap:.3rem;font-size:.92rem;cursor:pointer}
+.sk-napomena{margin:.25rem 0 .75rem;font-size:.92rem;opacity:.85;max-width:60rem}
+.sk-legenda{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:0 0 1rem}
+.sk-panel{margin:0 0 1rem;padding:.75rem 1rem;border:1px solid rgba(127,127,127,.25);border-radius:12px}
+.sk-panel h2{margin:.1rem 0 .6rem;font-size:1.1rem;text-transform:capitalize}
+.sk-omot-tabele{overflow-x:auto}
+.sk-tabela{width:100%;border-collapse:collapse;font-size:.95rem}
+.sk-tabela th,.sk-tabela td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid rgba(127,127,127,.2);vertical-align:top}
+.sk-tabela th{font-weight:600;font-size:.85rem;opacity:.8}
+.sk-datum{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sk-proslo{opacity:.55}
+.sk-danas td{background:rgba(234,179,8,.14)}
+.sk-prazno{opacity:.8;font-style:italic}
+.sk-oznaka{display:inline-block;padding:.12rem .5rem;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid;white-space:nowrap}
+.sk-neradni{background:rgba(22,163,74,.16);border-color:rgba(22,163,74,.6)}
+.sk-raspust{background:rgba(37,99,235,.14);border-color:rgba(37,99,235,.55)}
+.sk-nenastavni{background:rgba(147,51,234,.13);border-color:rgba(147,51,234,.5)}
+.sk-dogadjaj{background:rgba(234,88,12,.15);border-color:rgba(234,88,12,.55)}
+.sk-projekt{background:rgba(13,148,136,.15);border-color:rgba(13,148,136,.55)}
+.sk-vazno{background:rgba(107,114,128,.15);border-color:rgba(107,114,128,.55)}
+.kal-dan .stavka.skola{font-size:.75rem;border-left:3px solid rgba(37,99,235,.6);padding-left:.25rem}
+.kal-dan .stavka.skola.sk-neradni{border-left-color:rgba(22,163,74,.8)}
+@media print{.sk-filteri,.sk-legenda{display:none}.sk-panel{break-inside:avoid}}
+/* ---------- kraj: Školski kalendar ---------- */

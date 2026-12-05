@@ -6,21 +6,21 @@ Web aplikacija u kojoj pedagog privatne osnovne škole podnosi mjesečni izvješ
 - **Backend:** Supabase (PostgreSQL + Auth). Sva pravila (validacija, rokovi, bodovi, ovlaštenja) izvršavaju se na serveru kroz `idss_*` funkcije.
 - **Sav tekst u aplikaciji je na bosanskom jeziku (latinica).**
 
-## Pokretanje bez servera (probni režim)
-Otvorite `index.html` u pregledniku (prikaz je prilagođen mobilnim uređajima, tabletima, laptopima i velikim ekranima; animacije su uvijek uključene, a sistemska postavka „smanji kretanje“ se poštuje) → „Uđi kao pedagog“ ili „Uđi kao direktor“. Podaci su izmišljeni i ostaju samo u pregledniku.
+## Prijava
+Prijava je isključivo e-poštom i lozinkom; veza sa serverom je ugrađena pri buildu. Probni (demo) režim i ručna postavka veze uklonjeni su 05.12.2026. (N-6), kao u aplikacijama Psiholog i Pedagoško vodstvo. Prikaz je prilagođen mobilnim uređajima, tabletima, laptopima i velikim ekranima.
+
+## Školski kalendar
+Ekran „Školski kalendar“ prikazuje sve datume školske godine za IDSS i IDSS predškolsku grupu (praznici, raspusti, događaji, projekti, važni datumi), s filterom po ustanovi i vrsti. Neradni su samo praznici: oni pomjeraju rokove predaje i dopune; raspusti i stručno usavršavanje ne pomjeraju (odluka direktora 05.12.2026.). Izvor i postupak: `../../kalendar/README.md`.
 
 ## Postavljanje Supabase-a (jednokratno)
-1. Supabase Dashboard → **SQL Editor** → zalijepite i pokrenite sadržaj `supabase/ALL_001-004.sql` (ili datoteke 001, 002, 003, 004 redom). Pokreće se kao vlasnik baze (`postgres`); skripte se mogu ponavljati.
+1. Supabase Dashboard → **SQL Editor** → zalijepite i pokrenite sadržaj `supabase/ALL_001-005.sql` (ili datoteke 001–005 redom). Pokreće se kao vlasnik baze (`postgres`); skripte se mogu ponavljati.
+   - Postojeća baza: samo `005_kalendar.sql` (školski kalendar 2026/2027 i praznici; samo dodaje podatke). Povrat: `drop function public.idss_kalendar(); drop table public.kalendar;` (praznici ostaju).
+   - `ALL_001-005.sql` se ne uređuje ručno: `python supabase/sastavi.py`.
 2. **Authentication → Users → Add user**: kreirajte račune za pedagoga i direktora (e-pošta + lozinka).
 3. U SQL Editoru dodijelite uloge pokretanjem `lokalno/POSTAVI_PROFILE.sql` (sadrži stvarne podatke pedagoga; ne šaljite ga u Git). Zadnji argumenti funkcije `interno.dodaj_profil(email, ime, uloga, prvi_period, telefon)` su prvi mjesec izvještavanja i telefon. Račun bez profila nema pristup.
-4. Unesite neradne dane (praznici, ferije) — rokovi se računaju u radnim danima:
-   ```sql
-   insert into public.neradni_dani (datum, naziv) values ('2026-11-25', 'Dan državnosti BiH');
-   ```
-5. Otvorite `index.html` → „Postavke veze sa Supabase-om“: adresa projekta (`https://<ref>.supabase.co`) i **javni (anon/publishable) ključ** → prijava. **Nikad ne unosite `service_role` ključ.**
+4. Praznici školske godine 2026/2027 upisuju se migracijom `005_kalendar.sql`. Pojedinačni dan: `insert into public.neradni_dani (datum, naziv) values ('GGGG-MM-DD', 'Naziv');`
+5. Veza se ugrađuje pri buildu: `python build.py --url https://<ref>.supabase.co --kljuc <ANON_KLJUC> --produkcija --ai-email direktor@idss.ba`. **Nikad se ne ugrađuje `service_role` ključ.**
 6. (Preporuka) U Auth postavkama isključite javnu registraciju (Sign-ups) — pristup imaju samo računi koje kreirate.
-
-Datoteku `index.html` objavite na bilo kojem HTTPS hostingu (ili je otvarajte lokalno). Za čvrsto ugrađivanje veze definirajte prije skripte `window.IDSS_CONFIG = {url:'…', kljuc:'…'}`.
 
 ## QMS (ISO 9001:2015): QP 05 i QP 09
 Za pedagoga su mjerodavne samo procedure **QP 05 Obuka** i **QP 09 Kreativni čas**. Izvještaj zato bilježi:
@@ -35,10 +35,14 @@ Pedagog kroz 10 koraka: rad sa učenicima, saradnja sa nastavnicima i roditeljim
 Pravila su prikazana u aplikaciji („Kako se boduje“) i u `docs/DECISION_LOG.md`. Obračun radi server (`interno.bodovi`); JavaScript kopija služi samo za prikaz uživo, a paritet se provjerava testom.
 
 ## Provjere
+Svi testovi rade nad **lokalnom** PostgreSQL bazom (`idss_test`, pravi se iznova) sa **sintetičkim** podacima; produkcija se ne dira.
+Radi na Linuxu, macOS-u i Windowsu (Git Bash). Veza: `PSQL=<putanja do psql>`, `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`.
 ```
-bash tests/reset.sh                      # lokalna baza + SQL 001–004
-bash tests/run.sh tests/10_tok.sql tests/20_rizici.sql   # 127 SQL tvrdnji
-node tests/30_paritet.mjs                # JS ↔ SQL paritet (503 slučaja)
-python3 build.py                         # sastavlja index.html iz src/
-python3 tests/e2e/tok.py tests/e2e/slike # preglednički tok (Playwright)
+bash tests/run.sh                        # SQL: 10_tok + 20_rizici, 40_napad, 60_kalendar (svaka grupa na svježoj bazi)
+bash tests/reset.sh && node tests/30_paritet.mjs   # JS ↔ SQL paritet (503 slučaja)
+python tests/45_paralelno.py             # istovremeni zahtjevi
+node tests/50_ai_funkcija.mjs            # Edge funkcija ai-ocjena (lažni Gemini)
+python tests/e2e/tok.py                  # preglednik (Playwright) nad lokalnom bazom: tok pedagog → direktor, kalendar, XSS, veličine ekrana
+python tests/e2e/ai_sesija.py <X.html>   # AI kartica direktora (upute u zaglavlju datoteke)
 ```
+`index.html` se ne uređuje ručno; sastavlja se iz `src/` naredbom iz koraka 5.

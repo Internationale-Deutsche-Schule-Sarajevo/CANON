@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c/4rvTMMx866ktcp3/V8zuZsE06RSDh/zrTCLY6EuwM=' 'sha256-zC3OfRe4qEsA4O8bpOQvrZQI6NOrWtNZUo/ps4IyKr4=' 'sha256-FBcsSa+B8+JXWeth1G0RB3+nZ8TPE79qCWEccxRaSOU=' 'sha256-KB1i8ryA3cmPiE4wlbzcgBXp81PBJvZ6oPZbLkHhtqE='; style-src 'unsafe-inline'; img-src https://idss.edu.ba data:; connect-src https://mundbastjijqnhpvdtzj.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c/4rvTMMx866ktcp3/V8zuZsE06RSDh/zrTCLY6EuwM=' 'sha256-YEJx1iLp07qhG1O46gUgPTRlYaEz7TXNV6M/NN6oPyQ=' 'sha256-FBcsSa+B8+JXWeth1G0RB3+nZ8TPE79qCWEccxRaSOU=' 'sha256-KB1i8ryA3cmPiE4wlbzcgBXp81PBJvZ6oPZbLkHhtqE='; style-src 'unsafe-inline'; img-src https://idss.edu.ba data:; connect-src https://mundbastjijqnhpvdtzj.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>IDSS Pedagoško vodstvo</title>
 <style>
 
@@ -598,6 +598,37 @@ td.ucinak{font-variant-numeric:tabular-nums;font-weight:700}
 @media (max-width:640px){.kal-mreza{gap:.25rem}.kal-dan{min-height:64px;padding:.2rem;font-size:.72rem}}
 @media print{.traka,.nav,.zaglavlje .dugmad,.dugme,.mali-dugme,.poruka{display:none!important}body{background:#fff;color:#000}.panel,.kpi-kartica{box-shadow:none;border:1px solid #999;break-inside:avoid}.panel h2,.panel,.kpi-kartica,.kal-dan,.stavka,.tabela th,.tabela td,.podnaslov,.cip,.upozorenje,.poruka,.izmjenjivo,.kpi-kartica .v{color:#000!important;background:#fff!important}}
 
+/* ---------- Školski kalendar (zajedničko za tri aplikacije; izvor: kalendar/kalendar_skola.css) ---------- */
+.sk-zaglavlje{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin-bottom:.5rem}
+.sk-zaglavlje h1{margin:0}
+.sk-filteri{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.sk-izbor{font:inherit;padding:.35rem .5rem;border-radius:8px;border:1px solid rgba(127,127,127,.45);background:transparent;color:inherit}
+.sk-izbor option{color:#111;background:#fff}
+.sk-kvacica{display:inline-flex;align-items:center;gap:.3rem;font-size:.92rem;cursor:pointer}
+.sk-napomena{margin:.25rem 0 .75rem;font-size:.92rem;opacity:.85;max-width:60rem}
+.sk-legenda{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:0 0 1rem}
+.sk-panel{margin:0 0 1rem;padding:.75rem 1rem;border:1px solid rgba(127,127,127,.25);border-radius:12px}
+.sk-panel h2{margin:.1rem 0 .6rem;font-size:1.1rem;text-transform:capitalize}
+.sk-omot-tabele{overflow-x:auto}
+.sk-tabela{width:100%;border-collapse:collapse;font-size:.95rem}
+.sk-tabela th,.sk-tabela td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid rgba(127,127,127,.2);vertical-align:top}
+.sk-tabela th{font-weight:600;font-size:.85rem;opacity:.8}
+.sk-datum{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sk-proslo{opacity:.55}
+.sk-danas td{background:rgba(234,179,8,.14)}
+.sk-prazno{opacity:.8;font-style:italic}
+.sk-oznaka{display:inline-block;padding:.12rem .5rem;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid;white-space:nowrap}
+.sk-neradni{background:rgba(22,163,74,.16);border-color:rgba(22,163,74,.6)}
+.sk-raspust{background:rgba(37,99,235,.14);border-color:rgba(37,99,235,.55)}
+.sk-nenastavni{background:rgba(147,51,234,.13);border-color:rgba(147,51,234,.5)}
+.sk-dogadjaj{background:rgba(234,88,12,.15);border-color:rgba(234,88,12,.55)}
+.sk-projekt{background:rgba(13,148,136,.15);border-color:rgba(13,148,136,.55)}
+.sk-vazno{background:rgba(107,114,128,.15);border-color:rgba(107,114,128,.55)}
+.kal-dan .stavka.skola{font-size:.75rem;border-left:3px solid rgba(37,99,235,.6);padding-left:.25rem}
+.kal-dan .stavka.skola.sk-neradni{border-left-color:rgba(22,163,74,.8)}
+@media print{.sk-filteri,.sk-legenda{display:none}.sk-panel{break-inside:avoid}}
+/* ---------- kraj: Školski kalendar ---------- */
+
 </style>
 </head>
 <body>
@@ -673,7 +704,7 @@ const L = (() => {
     ADMINISTRACIJA: 'Administracija/dokumentovanje', DRUGO: 'Drugo'
   };
 
-  const MJESECI = ['januar','februar','mart','april','maj','juni','juli','august','septembar','oktober','novembar','decembar'];
+  const MJESECI = ['januar','februar','mart','april','maj','juni','juli','august','septembar','oktobar','novembar','decembar'];
 
   /* Celine mjesečnog izvještaja A–N (mandat §5.3) */
   const SEKCIJE = [
@@ -757,7 +788,8 @@ const L = (() => {
 
   /* ---------- Datum i radni dani (prikaz; server je autoritet) ---------- */
   function noviDatum(d) { return d instanceof Date ? new Date(d) : new Date(d + 'T00:00:00'); }
-  function iso(d) { return d.toISOString().slice(0, 10); }
+  // lokalni kalendarski dan (ranije toISOString: u Sarajevu, UTC+1/+2, ponoć je davala prethodni dan — 05.12.2026.)
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function danOdmora(d) { const x = noviDatum(d); const dow = x.getDay(); return dow === 0 || dow === 6; }
   function jeNeradni(d, neradni) { const x = iso(noviDatum(d)); return (neradni || []).some(n => n.datum === x); }
   function prviRadni(poslije, neradni) {
@@ -859,6 +891,8 @@ const Api = (() => {
   }
   function obrisiSesiju() { sesija = null; ssSet(KLJUC_SESIJE, null); }
 
+  // N-3 (05.12.2026.): znak NUL (npr. iz teksta zalijepljenog iz PDF-a) baza ne prima; uklanja se iz svih tekstova prije slanja.
+  const bezNul = (k, v) => typeof v === 'string' ? v.replace(/\u0000/g, '') : v;
   async function rpc(ime, args, drugiPut) {
     if (!sesija) return ISTEKLO;   // bez sesije se poziv ne šalje s javnim ključem
     if (sesija.istice - Date.now() < 30000 && !drugiPut) {
@@ -866,7 +900,7 @@ const Api = (() => {
       if (o === null) return MREZA;
       if (!o) { obrisiSesiju(); return ISTEKLO; }
     }
-    const r = await http('/rest/v1/rpc/' + ime, { method: 'POST', body: JSON.stringify(args || {}) });
+    const r = await http('/rest/v1/rpc/' + ime, { method: 'POST', body: JSON.stringify(args || {}, bezNul) });
     if (!r) return MREZA;
     if (r.status === 401 || (r.tijelo && (r.tijelo.code === 'PGRST301' || /JWT/i.test(r.tijelo.message || '')))) {
       if (!drugiPut) {
@@ -918,9 +952,154 @@ const Api = (() => {
     async registar(tabela, g, m) { return rpc('idss_pv_registar', { p_tabela: tabela, p_godina: g ?? null, p_mjesec: m ?? null }); },
     async registarUpis(tabela, podatak) { return rpc('idss_pv_registar_upis', { p_tabela: tabela, p_podatak: podatak }); },
     async registarBrisi(tabela, id, razlog) { return rpc('idss_pv_registar_brisi', { p_tabela: tabela, p_id: id, p_razlog: razlog }); },
+    async skolskiKalendar() { return rpc('idss_pv_kalendar'); },   // školski kalendar IDSS, predškolske grupe i IMH (008)
     odjava() { obrisiSesiju(); }
   };
 })();
+
+/* =====================================================================
+   ŠKOLSKI KALENDAR — zajednički ekran za Pedagog, Psiholog i Pedagoško vodstvo
+   (odluka direktora 05.12.2026.: „Novi ekran 'Školski kalendar'“).
+   Izvorna datoteka: kalendar/kalendar_skola.js; u svaku aplikaciju se kopira kao src/kalendar_skola.js
+   (kalendar/provjeri_kopije.py provjerava da su kopije iste).
+   * Prikazuje sve datume iz odgovora servera ({ok, danas, stavke}); server odlučuje koje ustanove korisnik vidi.
+   * Tekst se uvijek upisuje kao textContent (nikad kao HTML).
+   * Samo prikaz: rokove računa server; neradni dani (praznici) pomjeraju rokove, raspusti ne.
+   ===================================================================== */
+const SkolskiKalendar = (() => {
+  'use strict';
+  const VRSTE = {
+    NERADNI: { t: 'Praznik (neradni dan)', k: 'sk-neradni' },
+    RASPUST: { t: 'Raspust', k: 'sk-raspust' },
+    NENASTAVNI: { t: 'Bez nastave, osoblje radi', k: 'sk-nenastavni' },
+    DOGADJAJ: { t: 'Događaj', k: 'sk-dogadjaj' },
+    PROJEKT: { t: 'Projekt', k: 'sk-projekt' },
+    VAZAN_DATUM: { t: 'Važan datum', k: 'sk-vazno' }
+  };
+  const USTANOVE = { IDSS: 'IDSS osnovna škola', IDSS_PREDSKOLSKA: 'IDSS predškolska grupa', IMH: 'Vrtić IMH' };
+  const MJESECI = ['januar', 'februar', 'mart', 'april', 'maj', 'juni', 'juli', 'august', 'septembar', 'oktobar', 'novembar', 'decembar'];
+  const DANI = ['ned', 'pon', 'uto', 'sri', 'čet', 'pet', 'sub'];
+
+  function n(oznaka, klasa, tekst, ...djeca) {
+    const e = document.createElement(oznaka);
+    if (klasa) e.className = klasa;
+    if (tekst != null) e.textContent = String(tekst);
+    for (const d of djeca) if (d) e.appendChild(d);
+    return e;
+  }
+  const uDatum = iso => { const [g, m, d] = String(iso).split('-').map(Number); return new Date(Date.UTC(g, m - 1, d)); };
+  const prikaz = iso => { const d = uDatum(iso); return `${DANI[d.getUTCDay()]} ${d.getUTCDate()}. ${d.getUTCMonth() + 1}. ${d.getUTCFullYear()}.`; };
+  const brojDana = s => Math.round((uDatum(s.do) - uDatum(s.od)) / 86400000) + 1;
+  function raspon(s) {
+    if (s.od === s.do) return prikaz(s.od);
+    return `${prikaz(s.od)} – ${prikaz(s.do)} (${brojDana(s)} dana)`;
+  }
+  const kljucMjeseca = iso => String(iso).slice(0, 7);
+  const nazivMjeseca = k => { const [g, m] = k.split('-').map(Number); return `${MJESECI[m - 1]} ${g}.`; };
+
+  /* Datumi neradnih dana (GGGG-MM-DD) iz odgovora: za prikaz rokova u kalendaru aplikacije. */
+  function neradniDani(stavke) {
+    const izlaz = new Set();
+    for (const s of stavke || []) {
+      if (s.vrsta !== 'NERADNI') continue;
+      for (let d = uDatum(s.od); d <= uDatum(s.do); d = new Date(d.getTime() + 86400000)) izlaz.add(d.toISOString().slice(0, 10));
+    }
+    return [...izlaz].sort();
+  }
+  /* Stavke koje obuhvataju dati dan (GGGG-MM-DD). */
+  const naDan = (stavke, iso) => (stavke || []).filter(s => s.od <= iso && iso <= s.do);
+
+  function oznaka(vrsta) {
+    const v = VRSTE[vrsta] || { t: vrsta, k: 'sk-vazno' };
+    return n('span', 'sk-oznaka ' + v.k, v.t);
+  }
+
+  /* Glavni prikaz. `glavni` je prazan kontejner ekrana; `r` je odgovor RPC funkcije kalendara. */
+  function prikazi(glavni, r) {
+    const stavke = (r && r.stavke) || [];
+    const danas = (r && r.danas) || new Date().toISOString().slice(0, 10);
+    const ustanove = [...new Set(stavke.map(s => s.ustanova))];
+    const godine = [...new Set(stavke.map(s => s.skolska_godina))].filter(Boolean);
+    const filtar = { ustanova: 'SVE', vrsta: 'SVE', prosli: false };
+
+    const izborUstanove = n('select', 'sk-izbor');
+    izborUstanove.setAttribute('aria-label', 'Ustanova');
+    izborUstanove.appendChild(Object.assign(n('option', null, 'Sve ustanove'), { value: 'SVE' }));
+    for (const u of ['IDSS', 'IDSS_PREDSKOLSKA', 'IMH']) if (ustanove.includes(u)) izborUstanove.appendChild(Object.assign(n('option', null, USTANOVE[u]), { value: u }));
+    const izborVrste = n('select', 'sk-izbor');
+    izborVrste.setAttribute('aria-label', 'Vrsta datuma');
+    izborVrste.appendChild(Object.assign(n('option', null, 'Sve vrste'), { value: 'SVE' }));
+    for (const [k, v] of Object.entries(VRSTE)) if (stavke.some(s => s.vrsta === k)) izborVrste.appendChild(Object.assign(n('option', null, v.t), { value: k }));
+    const prosli = Object.assign(n('input'), { type: 'checkbox', id: 'sk-prosli' });
+    const prosliOznaka = n('label', 'sk-kvacica', null, prosli, document.createTextNode(' Prikaži i prošle datume'));
+    prosliOznaka.setAttribute('for', 'sk-prosli');
+
+    const sadrzaj = n('div', 'sk-sadrzaj');
+    sadrzaj.setAttribute('aria-live', 'polite');
+
+    function vidljive() {
+      return stavke.filter(s => (filtar.ustanova === 'SVE' || s.ustanova === filtar.ustanova)
+        && (filtar.vrsta === 'SVE' || s.vrsta === filtar.vrsta));
+    }
+    function red(s) {
+      const tr = n('tr', s.do < danas ? 'sk-proslo' : (s.od <= danas ? 'sk-danas' : ''));
+      tr.appendChild(n('td', 'sk-datum', raspon(s)));
+      tr.appendChild(n('td', null, USTANOVE[s.ustanova] || s.ustanova));
+      tr.appendChild(n('td', null, null, oznaka(s.vrsta)));
+      tr.appendChild(n('td', null, s.naziv));
+      return tr;
+    }
+    function tabela(lista) {
+      const t = n('table', 'sk-tabela');
+      const zag = n('tr');
+      for (const z of ['Datum', 'Ustanova', 'Vrsta', 'Naziv']) zag.appendChild(n('th', null, z));
+      t.appendChild(n('thead', null, null, zag));
+      const tijelo = n('tbody');
+      for (const s of lista) tijelo.appendChild(red(s));
+      t.appendChild(tijelo);
+      return n('div', 'sk-omot-tabele', null, t);
+    }
+    function osvjezi() {
+      sadrzaj.replaceChildren();
+      const lista = vidljive();
+      const uskoro = lista.filter(s => s.do >= danas).slice(0, 6);
+      const panelUskoro = n('section', 'sk-panel', null, n('h2', null, 'Uskoro'));
+      panelUskoro.appendChild(uskoro.length ? tabela(uskoro) : n('p', 'sk-prazno', 'Nema predstojećih datuma za odabrani prikaz.'));
+      sadrzaj.appendChild(panelUskoro);
+      const poMjesecima = new Map();
+      for (const s of lista) {
+        if (!filtar.prosli && s.do < danas) continue;
+        const k = kljucMjeseca(s.od);
+        if (!poMjesecima.has(k)) poMjesecima.set(k, []);
+        poMjesecima.get(k).push(s);
+      }
+      if (!poMjesecima.size) sadrzaj.appendChild(n('p', 'sk-prazno', 'Nema datuma za odabrani prikaz.'));
+      for (const [k, l] of poMjesecima) {
+        const p = n('section', 'sk-panel', null, n('h2', null, nazivMjeseca(k)));
+        p.appendChild(tabela(l));
+        sadrzaj.appendChild(p);
+      }
+    }
+    izborUstanove.addEventListener('change', () => { filtar.ustanova = izborUstanove.value; osvjezi(); });
+    izborVrste.addEventListener('change', () => { filtar.vrsta = izborVrste.value; osvjezi(); });
+    prosli.addEventListener('change', () => { filtar.prosli = prosli.checked; osvjezi(); });
+
+    const legenda = n('ul', 'sk-legenda');
+    for (const k of Object.keys(VRSTE)) legenda.appendChild(n('li', null, null, oznaka(k)));
+    glavni.replaceChildren(
+      n('div', 'sk-zaglavlje', null,
+        n('h1', null, 'Školski kalendar' + (godine.length ? ' ' + godine.join(', ') : '')),
+        n('div', 'sk-filteri', null, izborUstanove, izborVrste, prosliOznaka)),
+      n('p', 'sk-napomena', 'Službeni kalendar škole. Praznici (neradni dani) pomjeraju rokove predaje i dopune izvještaja; '
+        + 'raspusti i dani bez nastave ne pomjeraju rokove, jer osoblje tada radi.'),
+      legenda,
+      stavke.length ? sadrzaj : n('p', 'sk-prazno', 'Školski kalendar još nije unesen.'));
+    if (stavke.length) osvjezi();
+  }
+
+  return { prikazi, neradniDani, naDan, VRSTE, USTANOVE, prikaz, raspon };
+})();
+if (typeof module !== 'undefined') module.exports = SkolskiKalendar;
 
 /* =====================================================================
    UI OSNOVA — prijava, okvir, navigacija, početna, kalendar, arhiva, admin.
@@ -1021,6 +1200,7 @@ const UI = (() => {
     { kod: 'preporuke', t: 'Preporuke i mjere', uloge: ['lider', 'direktor'] },
     { kod: 'rizici', t: 'Rizici', uloge: ['lider', 'direktor'] },
     { kod: 'kalendar', t: 'Kalendar', uloge: ['lider', 'direktor'] },
+    { kod: 'skolski', t: 'Školski kalendar', uloge: ['lider', 'direktor'] },
     { kod: 'arhiva', t: 'Arhiva izvještaja', uloge: ['lider', 'direktor'] },
     { kod: 'pregledi', t: 'Pregledi 30/90/180', uloge: ['lider', 'direktor'] },
     { kod: 'admin', t: 'Administracija', uloge: ['admin', 'lider', 'direktor'] }
@@ -1057,7 +1237,7 @@ const UI = (() => {
     const ekrani = { pocetna: ekranPocetna, izvjestaj: UI.ekranIzvjestaj, idss: Moduli.ekranUstanova('IDSS'), imh: Moduli.ekranUstanova('IMH'),
       harmonizacija: Moduli.ekranHarmonizacija, mentorstvo: Moduli.ekranMentorstvo, radionice: Moduli.ekranRadionice,
       potencijali: Moduli.ekranPotencijali, tranzicije: Moduli.ekranTranzicije, preporuke: Moduli.ekranPreporuke,
-      rizici: Moduli.ekranRizici, kalendar: ekranKalendar, arhiva: ekranArhiva, pregledi: Moduli.ekranPregledi, admin: ekranAdmin };
+      rizici: Moduli.ekranRizici, kalendar: ekranKalendar, skolski: ekranSkolskiKalendar, arhiva: ekranArhiva, pregledi: Moduli.ekranPregledi, admin: ekranAdmin };
     Promise.resolve(ekrani[kabinet](glavni)).catch(g => {
       if (g && g.kod === 'SESIJA_ISTEKLA') { Api.odjava(); ekranPrijava(g.poruka); return; }
       glavni.replaceChildren(el('div', { klasa: 'poruka greska', tekst: (g && g.poruka) || 'Došlo je do greške pri učitavanju ekrana.' })); });
@@ -1150,18 +1330,23 @@ const UI = (() => {
   /* ---------- KALENDAR ---------- */
   async function ekranKalendar(glavni) {
     trenutniPeriod();
-    const [akt, sesije, rad, prep] = await Promise.all([
+    const [akt, sesije, rad, prep, skola] = await Promise.all([
       Api.izvjestaj(stanje.godina, stanje.mjesec),
       Api.registar('mentorske_sesije'),
       Api.registar('radionice'),
-      Api.registar('preporuke')
+      Api.registar('preporuke'),
+      Api.skolskiKalendar()
     ]);
+    const skolske = skola.ok ? skola.stavke : [];
     const aktivnosti = (akt.ok ? akt.aktivnosti : []);
     const g = stanje.godina, m = stanje.mjesec;
     const prvi = new Date(g, m - 1, 1);
     const pocetak = new Date(prvi); pocetak.setDate(1 - ((prvi.getDay() + 6) % 7));
-    const neradni = [];
-    const rok = L.rokPodnosenja(g, m, stanje.postavke.rok_dan_sljedeceg_mjeseca || 5, neradni);
+    const neradni = SkolskiKalendar.neradniDani(skolske).map(datum => ({ datum }));   // 008: rok se prikazuje kao na serveru (praznici pomjeraju rok)
+    // rok koji pada u prikazanom mjesecu: izvještaj za prethodni mjesec (ranije se računao rok za izvještaj ovog mjeseca,
+    // koji pada u sljedećem mjesecu, pa se oznaka roka nikad nije vidjela — 05.12.2026.)
+    const pg = m === 1 ? g - 1 : g, pm = m === 1 ? 12 : m - 1;
+    const rok = L.rokPodnosenja(pg, pm, stanje.postavke.rok_dan_sljedeceg_mjeseca || 5, neradni);
     const dani = [];
     for (let i = 0; i < 42; i++) { const d = new Date(pocetak); d.setDate(pocetak.getDate() + i); dani.push(d); }
     const celije = dani.map(d => {
@@ -1177,7 +1362,9 @@ const UI = (() => {
         stavke.push(el('div', { klasa: 'stavka real', tekst: 'Radionica: ' + rr.tema }));
       for (const p of (prep.podaci || [])) if (p.rok && L.iso(L.noviDatum(p.rok)) === di)
         stavke.push(el('div', { klasa: 'stavka rok', tekst: 'Rok preporuke: ' + p.oblast }));
-      if (di === rok) stavke.push(el('div', { klasa: 'stavka rok', tekst: 'ROK: mjesečni izvještaj' }));
+      if (di === rok) stavke.push(el('div', { klasa: 'stavka rok', tekst: `ROK: izvještaj za ${L.MJESECI[pm - 1].toLowerCase()}` }));
+      for (const s of SkolskiKalendar.naDan(skolske, di))
+        stavke.push(el('div', { klasa: 'stavka skola ' + (SkolskiKalendar.VRSTE[s.vrsta] || {}).k, tekst: `${s.naziv} (${s.ustanova === 'IMH' ? 'IMH' : s.ustanova === 'IDSS' ? 'IDSS' : 'IDSS predšk.'})` }));
       return el('div', { klasa: 'kal-dan' + (L.danOdmora(d) ? ' vikend' : '') },
         el('div', { klasa: 'n', tekst: d.getDate() }), ...stavke);
     });
@@ -1188,6 +1375,13 @@ const UI = (() => {
           ...['Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub', 'Ned'].map(n => el('div', { klasa: 'podnaslov', tekst: n })),
           ...celije))
     );
+  }
+
+  /* ---------- ŠKOLSKI KALENDAR (008: IDSS, IDSS predškolska grupa i vrtić IMH) ---------- */
+  async function ekranSkolskiKalendar(glavni) {
+    const r = await Api.skolskiKalendar();
+    if (!r.ok) throw r;
+    SkolskiKalendar.prikazi(glavni, r);
   }
 
   /* ---------- ARHIVA ---------- */

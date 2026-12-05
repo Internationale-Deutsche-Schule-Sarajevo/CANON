@@ -122,7 +122,7 @@ JAVNE = sql("""select count(*) || '/' || count(*) filter (where p.prosecdef and 
                  and not exists (select 1 from aclexplode(p.proacl) x where x.grantee = 0))
                from pg_proc p join pg_namespace n on n.oid = p.pronamespace
                where n.nspname = 'public' and p.proname like 'idss\\_pv\\_%'""")
-t.check(JAVNE == '11/11', '11 javnih ulaznih tačaka: SECURITY DEFINER, prazan search_path, samo authenticated', JAVNE)
+t.check(JAVNE == '12/12', '12 javnih ulaznih tačaka (008: idss_pv_kalendar): SECURITY DEFINER, prazan search_path, samo authenticated', JAVNE)
 t.check(sql("select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'lider' and c.relkind = 'r' and not c.relrowsecurity") == '0',
         'RLS uključen na svim tabelama')
 

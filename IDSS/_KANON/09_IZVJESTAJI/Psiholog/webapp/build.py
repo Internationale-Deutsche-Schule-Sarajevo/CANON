@@ -64,7 +64,7 @@ def main():
     cfg = 'window.IDSS_CONFIG=' + json.dumps({'url': a.url, 'kljuc': a.kljuc, 'produkcija': True, 'ai_email': a.ai_email}) + ';'
     kruh = ("if(window.top!==window.self){document.documentElement.style.display='none';"
             "try{window.top.location=window.self.location}catch(e){}}")
-    glavna = '\n'.join(citaj('src/' + f) for f in ['logika.js', 'api.js', 'scena.js', 'ui.js', 'ui_urednik.js', 'ui_stampa.js', 'ui_ai.js'])
+    glavna = '\n'.join(citaj('src/' + f) for f in ['logika.js', 'api.js', 'kalendar_skola.js', 'scena.js', 'ui.js', 'ui_urednik.js', 'ui_stampa.js', 'ui_ai.js'])
     skripte = [kruh, cfg, glavna, 'UI.pokreni();', citaj('src/mis.js')]
     csp = ("default-src 'none'; script-src " + ' '.join(hash_skripte(s) for s in skripte) +
            f"; style-src 'unsafe-inline'; img-src https://idss.edu.ba data:; connect-src {a.url}; base-uri 'none'; form-action 'none'; object-src 'none'")

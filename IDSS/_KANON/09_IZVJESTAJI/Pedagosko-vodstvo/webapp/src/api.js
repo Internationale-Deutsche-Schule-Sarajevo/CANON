@@ -46,6 +46,8 @@ const Api = (() => {
   }
   function obrisiSesiju() { sesija = null; ssSet(KLJUC_SESIJE, null); }
 
+  // N-3 (05.12.2026.): znak NUL (npr. iz teksta zalijepljenog iz PDF-a) baza ne prima; uklanja se iz svih tekstova prije slanja.
+  const bezNul = (k, v) => typeof v === 'string' ? v.replace(/\u0000/g, '') : v;
   async function rpc(ime, args, drugiPut) {
     if (!sesija) return ISTEKLO;   // bez sesije se poziv ne šalje s javnim ključem
     if (sesija.istice - Date.now() < 30000 && !drugiPut) {
@@ -53,7 +55,7 @@ const Api = (() => {
       if (o === null) return MREZA;
       if (!o) { obrisiSesiju(); return ISTEKLO; }
     }
-    const r = await http('/rest/v1/rpc/' + ime, { method: 'POST', body: JSON.stringify(args || {}) });
+    const r = await http('/rest/v1/rpc/' + ime, { method: 'POST', body: JSON.stringify(args || {}, bezNul) });
     if (!r) return MREZA;
     if (r.status === 401 || (r.tijelo && (r.tijelo.code === 'PGRST301' || /JWT/i.test(r.tijelo.message || '')))) {
       if (!drugiPut) {
@@ -105,6 +107,7 @@ const Api = (() => {
     async registar(tabela, g, m) { return rpc('idss_pv_registar', { p_tabela: tabela, p_godina: g ?? null, p_mjesec: m ?? null }); },
     async registarUpis(tabela, podatak) { return rpc('idss_pv_registar_upis', { p_tabela: tabela, p_podatak: podatak }); },
     async registarBrisi(tabela, id, razlog) { return rpc('idss_pv_registar_brisi', { p_tabela: tabela, p_id: id, p_razlog: razlog }); },
+    async skolskiKalendar() { return rpc('idss_pv_kalendar'); },   // školski kalendar IDSS, predškolske grupe i IMH (008)
     odjava() { obrisiSesiju(); }
   };
 })();

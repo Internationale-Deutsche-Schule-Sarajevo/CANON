@@ -8,10 +8,15 @@ Psiholog: Medina Karaga · psiholog@idss.ba
 ## Postavljanje (jednom)
 0. Najlakše: korisnike napraviti u Authentication → Users, pa u SQL Editoru pokrenuti `supabase/PSIH_SVE_U_JEDNOM.sql` (baza + profili + neradni dani + provjera; može se ponavljati). Koraci 1–3 niže su isto to, pojedinačno.
 1. SQL Editor: pokrenuti cijeli `supabase/PSIH_1_BAZA.sql`.
+   - Postojeća baza: samo dijelovi koji nedostaju, npr. `supabase/dijelovi/06_kalendar.sql` (školski kalendar 2026/2027 i praznici; samo dodaje podatke) i `07_zastita.sql` (zabrana TRUNCATE nad tragom, snimcima i izvještajima). Povrat je naveden u zaglavlju svake datoteke.
+   - `PSIH_1_BAZA.sql` i `PSIH_SVE_U_JEDNOM.sql` se ne uređuju ručno: `python supabase/sastavi.py` (spaja `supabase/dijelovi/`).
 2. Authentication → Users → Add user: `psiholog@idss.ba` (Auto Confirm User). `direktor@idss.ba` već postoji.
 3. SQL Editor: `lokalno/POSTAVI_PROFILE_PSIHOLOG.sql`, zatim `lokalno/NERADNI_DANI_PSIHOLOG.sql`.
 4. Frontend: `index.html` (već sadrži URL i anon ključ). Ponovno sastavljanje iz `src/`: `python3 build.py` (opcije `--kljuc`, `--slika`, `--bez-slike`). Rezultat mora biti bajt-identičan objavljenoj stranici kad se `src/` ne mijenja.
 5. AI ocjena (neobavezno, samo direktor@idss.ba): Edge Functions → nova funkcija `psih-ai-ocjena` → zalijepiti `supabase/functions/psih-ai-ocjena.ts` → Deploy; tajna `GEMINI_API_KEY`.
+
+## Školski kalendar
+Ekran „Školski kalendar“ prikazuje sve datume školske godine za IDSS i IDSS predškolsku grupu. Neradni su samo praznici (pomjeraju rokove); raspusti i stručno usavršavanje ne pomjeraju rokove (odluka direktora 05.12.2026.). Izvor i postupak: `../../kalendar/README.md`.
 
 ## Slika psihologa
 Objavljena stranica koristi fotografiju `src/assets/psiholog.png` (prozirni PNG 447×520 px), bez zasebnih zjenica.
@@ -25,7 +30,7 @@ Aplikacija se objavljuje workflowom `.github/workflows/deploy-pedagog.yml` (isti
 Potrebni su PostgreSQL (16 ili noviji), Python 3 s Playwrightom i Node.js 22+. Svaki test sam pravi praznu bazu `psih_test` (samo sintetički podaci).
 Pristup bazi preko postavki okruženja (zadano: `psql`, `localhost:5432`, korisnik `postgres`, lozinka `pg`): `PSQL`, `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`.
 ```
-python3 tests/10_tok.py && python3 tests/30_napad.py && python3 tests/40_paritet.py && python3 tests/50_ai_funkcija.py
+python3 tests/10_tok.py && python3 tests/30_napad.py && python3 tests/40_paritet.py && python3 tests/50_ai_funkcija.py && python3 tests/60_kalendar.py
 node --experimental-strip-types tests/51_ai_funkcija.mjs && node --experimental-strip-types tests/52_ai_stvarna_mreza.mjs
 python3 e2e/tok.py && python3 e2e/direktor.py
 ```

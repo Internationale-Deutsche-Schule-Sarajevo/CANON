@@ -72,6 +72,15 @@ with sync_playwright() as p:
     pg.goto(PAGE + '#/bodovi'); pg.wait_for_selector('text=Kako se boduje'); tx = pg.inner_text('main')
     t.check('Opservacije u razredu' in tx and 'Povjerljivost i saglasnosti' in tx and 'QP 09' not in tx and 'eDnevnik' not in tx and 'Pedagog' not in tx, 'stranica bodovanja za psihologa')
     pg.goto(PAGE + '#/arhiva'); pg.wait_for_selector('table'); t.check('Septembar' in pg.inner_text('main'), 'arhiva')
+    # školski kalendar (06_kalendar): IDSS i predškolska grupa, bez vrtića IMH
+    pg.click('nav.nav a:text-is("Školski kalendar")'); pg.wait_for_selector('h1:has-text("Školski kalendar 2026/2027")')
+    opcije = pg.locator('main select[aria-label=Ustanova] option').all_text_contents()
+    t.check(opcije == ['Sve ustanove', 'IDSS osnovna škola', 'IDSS predškolska grupa'], 'školski kalendar: IDSS i predškolska grupa, bez IMH', opcije)
+    t.check('Dan državnosti BiH' in pg.inner_text('main section.sk-panel'), 'školski kalendar: „Uskoro“ prikazuje Dan državnosti (25. 11.)')
+    t.check(pg.locator('nav.nav a[aria-current=page]').text_content() == 'Školski kalendar', 'školski kalendar: oznaka u navigaciji')
+    pg.locator('main select[aria-label="Vrsta datuma"]').select_option('NERADNI'); pg.wait_for_timeout(300)
+    vrste = set(pg.locator('main .sk-tabela tbody .sk-oznaka').all_text_contents())
+    t.check(vrste == {'Praznik (neradni dan)'}, 'školski kalendar: filter vrste', vrste)
     # mobilni prikaz
     pg.set_viewport_size({'width': 390, 'height': 800}); pg.goto(PAGE); pg.wait_for_selector('.hero'); pg.wait_for_timeout(800)
     t.check(pg.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'mobilni: bez vodoravnog skrola')

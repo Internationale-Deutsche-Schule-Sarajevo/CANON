@@ -22,9 +22,9 @@ Izvorni mandati: `ACA_MANDATE_AMINA_HABUL_PEDAGOSKO_LIDERSTVO_WEB_APP_v1.0.0.md`
 
 ## Postavljanje Supabase-a (jednokratno)
 
-1. Supabase Dashboard → **SQL Editor** → nova baza: pokrenite `supabase/ALL_001-006.sql` (ili 001–006 redom). Skripte se mogu ponavljati.
-   - Postojeća baza: redom samo migracije koje nedostaju — `005_sigurnost_kpi.sql` (povrat `005_povrat.sql`), `006_direktor_sva_prava.sql` (povrat `006_povrat.sql`). Mijenjaju samo funkcije i prava, ne podatke.
-   - Zbirne datoteke `ALL_001-006.sql` i `005_povrat.sql` se ne uređuju ručno: `python supabase/sastavi.py`.
+1. Supabase Dashboard → **SQL Editor** → nova baza: pokrenite `supabase/ALL_001-008.sql` (ili 001–008 redom). Skripte se mogu ponavljati.
+   - Postojeća baza: redom samo migracije koje nedostaju — `005_sigurnost_kpi.sql` (povrat `005_povrat.sql`), `006_direktor_sva_prava.sql` (povrat `006_povrat.sql`), `007_zastita_i_provjera.sql` (povrat `007_povrat.sql`: nepromjenjivost traga, snimaka i predatih izvještaja u bazi, ograničenje veličine i provjera unosa u registre), `008_kalendar.sql` (povrat `008_povrat.sql`: školski kalendar IDSS, predškolske grupe i IMH; praznici ostaju i poslije povrata). 005–007 mijenjaju samo funkcije, okidače i prava; 008 samo dodaje podatke.
+   - Zbirne datoteke `ALL_001-008.sql` i `005_povrat.sql` se ne uređuju ručno: `python supabase/sastavi.py`.
    - Javne RPC ulazne tačke `public.idss_pv_*` (obrazac Psiholog) — šemu `lider` **ne treba** dodavati u *Data API → Exposed schemas* (DEC-28); ako je dodana, može se ukloniti, jer je ionako zatvorena (DEC-30).
 2. **Authentication → Users → Add user**: kreirajte račune za lidera i direktora (e-pošta + lozinka):
    - `amina.habul@outlook.com` (lider — Amina Rizvan Habul),
@@ -65,7 +65,7 @@ Svi testovi rade nad **lokalnom** PostgreSQL bazom sa **sintetičkim** podacima 
 
 ```bash
 python build.py                          # sastavlja index.html iz src/ (LF krajevi redova i na Windowsu)
-python supabase/sastavi.py               # sastavlja ALL_001-006.sql i 005_povrat.sql
+python supabase/sastavi.py               # sastavlja ALL_001-008.sql i 005_povrat.sql
 PSQL=<putanja do psql> PGHOST=127.0.0.1 PGPORT=5432 bash tests/run.sh   # sve provjere
 ```
 
@@ -75,7 +75,9 @@ PSQL=<putanja do psql> PGHOST=127.0.0.1 PGPORT=5432 bash tests/run.sh   # sve pr
 | `tests/20_kpi.sql` | obračun KPI (D1a), N/A i MISSING_DATA, Safety & Compliance Override |
 | `tests/30_tok.py` | cijeli tok: nacrt → validacija → predaja → vraćanje → ponovna predaja → odobrenje → zaključavanje; registri; KPI na početnoj |
 | `tests/40_napad.py` | neprijavljen pristup, tuđi račun, neaktivan profil, admin (D2), zamjena uloga, direktan pristup šemi `lider`, katalog prava |
-| `tests/e2e/tok.py` | preglednik (Playwright): svi ekrani lidera i direktora, predaja kroz stranicu, KPI, admin, sesija pri prekidu mreže i isteku prijave |
+| `tests/50_zastita.py` | 007: trag, snimci i predat/odobren/zaključan izvještaj nepromjenjivi i za direktan SQL; veličina nacrta i registra; poruka uz polje pri pogrešnom tipu |
+| `tests/60_kalendar.py` | 008: školski kalendar sve tri ustanove, pristup po ulogama, praznici i rokovi, ponovno pokretanje i povrat |
+| `tests/e2e/tok.py` | preglednik (Playwright): svi ekrani lidera i direktora, predaja kroz stranicu, KPI, školski kalendar, admin, sesija pri prekidu mreže i isteku prijave |
 
 Zajednički alati: `tests/lib.py` (postavke baze preko okruženja), `tests/00_okvir.sql` (simulacija Supabase uloga i `auth.uid()`), `tests/e2e/okvir.py` (presretanje Supabase zahtjeva prema lokalnoj bazi).
 

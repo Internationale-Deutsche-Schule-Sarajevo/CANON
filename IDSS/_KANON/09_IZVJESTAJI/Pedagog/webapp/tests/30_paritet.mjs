@@ -1,7 +1,8 @@
 // Paritet JS <-> SQL: isti ulazi moraju dati iste greške, KPI i bodove.
 // Pokretanje: node tests/30_paritet.mjs  (traži postojeću bazu idss_test, vidi run.sh)
 import { createRequire } from 'module';
-import { readFileSync, writeFileSync } from 'fs';
+import { readFileSync, writeFileSync, mkdtempSync } from 'fs';
+import os from 'os';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import path from 'path';
@@ -49,8 +50,10 @@ const sql = `select jsonb_agg(jsonb_build_object('i', ord - 1,
   'b', case when jsonb_typeof(c -> 'r') = 'array' then interno.bodovi(c -> 's', c -> 'r', interno.kpi(c -> 's', c -> 'r', (c ->> 'g')::int, (c ->> 'm')::int),
         (c ->> 'g')::int, (c ->> 'm')::int, (c ->> 'kas')::int, (c ->> 'ciklus')::int, (c ->> 'kd')::int) end))
   from jsonb_array_elements(${lit(cases)}) with ordinality t(c, ord);`;
-const f = '/tmp/paritet.sql'; writeFileSync(f, sql); execFileSync('chmod', ['a+r', f]);
-const out = execFileSync('su', ['postgres', '-c', `psql -At -d idss_test -f ${f}`], { maxBuffer: 1 << 28 }).toString();
+// veza kroz PGHOST/PGPORT/PGUSER/PGPASSWORD; PSQL = putanja do psql (zadano: psql iz PATH-a)
+const f = path.join(mkdtempSync(path.join(os.tmpdir(), 'idss-paritet-')), 'paritet.sql'); writeFileSync(f, sql);
+const out = execFileSync(process.env.PSQL || 'psql', ['-X', '-At', '-d', 'idss_test', '-f', f],
+  { maxBuffer: 1 << 28, env: { ...process.env, PGCLIENTENCODING: 'UTF8' } }).toString();
 const sqlRes = JSON.parse(out.trim());
 
 const eq = (a, b) => {

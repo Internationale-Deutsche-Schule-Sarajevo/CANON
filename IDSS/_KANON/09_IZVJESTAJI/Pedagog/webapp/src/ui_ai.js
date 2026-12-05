@@ -8,7 +8,6 @@
   const h = U.h, prazni = U.prazni;
   const dozvoljeno = () => {
     const p = U.A.profil; if (!p || p.uloga !== 'direktor') return false;
-    if (Api.nacin() === 'demo') return true;
     const c = window.IDSS_CONFIG || {}; return !!(c.ai_email && p.email && String(p.email).toLowerCase() === String(c.ai_email).toLowerCase());
   };
   const lista = a => (a && a.length ? h('ul', { class: 'ai-lista' }, a.map(x => h('li', {}, x))) : h('p', { class: 'sitno', style: 'color:var(--ink2)' }, 'Nema stavki.'));
@@ -17,7 +16,7 @@
     const o = r.ocjena, i = r.izvjestaj, pr = o.preporuka_direktoru;
     const boja = { 'odobriti': 'odobren', 'odobriti uz napomene': 'podnesen', 'vratiti na dopunu': 'vracen' }[pr.odluka] || 'nacrt';
     return h('div', { class: 'ai-sadrzaj' },
-      h('p', { class: 'sitno', style: 'color:var(--ink2)' }, `Izvještaj: ${U.naslovPerioda(i.godina, i.mjesec)} · podneseno ${U.fmtVrijeme(i.podnesen_u)} · generisano ${U.fmtVrijeme(r.generisano)}${r.demo ? ' · PROBNI PRIKAZ' : ''}`),
+      h('p', { class: 'sitno', style: 'color:var(--ink2)' }, `Izvještaj: ${U.naslovPerioda(i.godina, i.mjesec)} · podneseno ${U.fmtVrijeme(i.podnesen_u)} · generisano ${U.fmtVrijeme(r.generisano)}`),
       o.ukupna_ocjena ? h('p', {}, h('strong', {}, 'Ukupna stručna ocjena: '), h('span', { class: 'cip podnesen' }, o.ukupna_ocjena)) : null,
       h('p', {}, o.sazetak),
       h('h3', {}, 'Snage izvještaja'), lista(o.snage),

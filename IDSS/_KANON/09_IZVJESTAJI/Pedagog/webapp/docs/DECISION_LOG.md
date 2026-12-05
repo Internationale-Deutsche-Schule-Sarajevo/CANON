@@ -37,3 +37,8 @@
 ## Visual identity (2026-10-16)
 - D-11 Palette: official IDSS colours #000000, #08ABE6, #E8262C, #035EA1, #FFCB29, plus white and neutral black tints for backgrounds/text. Contrast: black on #08ABE6/#FFCB29 and white on #035EA1 pass WCAG AA; #E8262C is used for accents, pills with white bold text and borders, never for small body text.
 - D-12 Typography: modern sans-serif system stack (Segoe UI Variable / SF Pro / Roboto / Helvetica Neue) for all text; no web fonts (CANON forbids external fonts and none is bundled). A bundled licensed font would require management approval.
+
+## Paket A stres-testa i školski kalendar (05.12.2026.)
+- D-13 Probni (demo) režim i ručna postavka veze uklonjeni iz koda (N-6): prijava isključivo e-poštom i lozinkom, veza ugrađena pri buildu — kao Psiholog i Pedagoško vodstvo. Ostaci u pregledniku (`idss_cfg`, `idss_demo_v2`) brišu se pri pokretanju. Odluka direktora: „Da, pripremi paket A“.
+- D-14 Školski kalendar 2026/2027 (`supabase/005_kalendar.sql`): svi datumi za IDSS i IDSS predškolsku grupu (74 stavke) u `public.kalendar`, čitanje kroz `public.idss_kalendar()`; ekran „Školski kalendar“. Neradni su samo praznici (12 datuma u `public.neradni_dani`; postojeći unosi se ne mijenjaju); raspusti i stručno usavršavanje ne pomjeraju rokove. Već izračunati rokovi postojećih izvještaja se ne mijenjaju (rok se upisuje pri kreiranju). Odluka direktora 05.12.2026.
+- D-15 Klijent (N-3): znak NUL se uklanja iz teksta prije slanja. Testovi prenosivi (N-10): `tests/reset.sh`, `tests/run.sh`, paritet i paralelni test bez `su`, `/tmp` i `/home/claude`; demo-skripte preglednika zamijenjene testom `tests/e2e/tok.py` nad lokalnom bazom.

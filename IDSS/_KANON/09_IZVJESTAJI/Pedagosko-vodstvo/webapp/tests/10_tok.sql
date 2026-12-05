@@ -29,7 +29,7 @@ do $$
 declare v int;
 begin
   select count(*) into v from pg_tables where schemaname = 'lider';
-  perform pg_temp.assert(v = 17, 'ocekivano 17 tabela u schemi lider, nadeno ' || v);
+  perform pg_temp.assert(v = 18, 'ocekivano 18 tabela u schemi lider (008: kalendar), nadeno ' || v);
 
   select count(*) into v from pg_class c join pg_namespace n on n.oid = c.relnamespace
    where n.nspname = 'lider' and c.relkind = 'r' and not c.relrowsecurity;

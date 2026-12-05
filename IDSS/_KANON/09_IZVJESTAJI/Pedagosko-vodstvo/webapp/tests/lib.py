@@ -12,7 +12,7 @@ OVDJE = os.path.dirname(os.path.abspath(__file__))
 KORIJEN = os.path.abspath(os.path.join(OVDJE, '..'))
 TMP = os.path.join(tempfile.gettempdir(), 'idss_pv_testovi'); os.makedirs(TMP, exist_ok=True)
 DB = os.environ.get('PV_TEST_DB', 'pv_test')
-SHEMA = ['tests/00_okvir.sql', 'supabase/ALL_001-006.sql']
+SHEMA = ['tests/00_okvir.sql', 'supabase/ALL_001-008.sql']
 
 
 def psql(sql, db=None):
@@ -68,7 +68,7 @@ def rpc(sub, fn, role='authenticated', shema='public', **kw):
 
 
 def reset():
-    """Nova prazna testna baza: okvir (auth, uloge) + cijela šema iz supabase/ALL_001-006.sql."""
+    """Nova prazna testna baza: okvir (auth, uloge) + cijela šema iz supabase/ALL_001-008.sql."""
     for k in ('drop database if exists ' + DB, 'create database ' + DB):
         subprocess.run([PSQL, '-X', '-q', *VEZA, '-d', 'postgres', '-c', k], capture_output=True, env=ENV, check=True)
     for f in SHEMA:

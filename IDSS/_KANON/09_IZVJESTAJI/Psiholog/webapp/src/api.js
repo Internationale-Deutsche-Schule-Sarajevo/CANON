@@ -39,10 +39,12 @@ const Api = (() => {
     sesija = { access: t.access_token, refresh: t.refresh_token, istice: Date.now() + (t.expires_in || 3600) * 1000 };
     ssSet('idss_psih_sesija', JSON.stringify(sesija));
   }
+  // N-3 (05.12.2026.): znak NUL (npr. iz teksta zalijepljenog iz PDF-a) baza ne prima; uklanja se iz svih tekstova prije slanja.
+  const bezNul = (k, v) => typeof v === 'string' ? v.replace(/\u0000/g, '') : v;
   async function rpc(ime, args, drugiPut) {
     if (!sesija) return ISTEKLO;   // bez sesije se poziv ne šalje s anonimnim ključem
     if (sesija.istice - Date.now() < 30000 && !drugiPut) { const o = await obnoviToken(); if (o === null) return MREZA; if (!o) { sesija = null; ssSet('idss_psih_sesija', null); return ISTEKLO; } }
-    const r = await http('/rest/v1/rpc/' + ime, { method: 'POST', body: JSON.stringify(args || {}) });
+    const r = await http('/rest/v1/rpc/' + ime, { method: 'POST', body: JSON.stringify(args || {}, bezNul) });
     if (!r) return MREZA;
     if (r.status === 401 || (r.tijelo && (r.tijelo.code === 'PGRST301' || /JWT/i.test(r.tijelo.message || '')))) {
       if (!drugiPut) { const o = await obnoviToken(); if (o) return rpc(ime, args, true); if (o === null) return MREZA; }
@@ -97,6 +99,7 @@ const Api = (() => {
     odobri: (id, rev, ocj, kom, z) => rpc('idss_psih_odobri', { p_id: id, p_revizija: rev, p_ocjena: ocj, p_komentar: kom || null, p_zahtjev: z || null }),
     trag: id => rpc('idss_psih_trag', { p_id: id }),
     arhiva: () => rpc('idss_psih_arhiva'),
+    skolskiKalendar: () => rpc('idss_psih_kalendar'),   // školski kalendar IDSS i predškolske grupe (06_kalendar)
     // Revizija 05.12.2026. (PS-01): kao rpc() — bez sesije nema poziva; prekid mreže pri osvježavanju ne briše sesiju;
     // na 401 jedan pokušaj osvježavanja prijave. Čekanje 130 s (funkcija završava najkasnije za ~85 s).
     async aiOcjena(drugiPut) {
@@ -123,6 +126,7 @@ const Api = (() => {
     profil: Supa.profil, pocetna: Supa.pocetna, ucitaj: Supa.ucitaj, kreiraj: Supa.kreiraj,
     spremi: Supa.spremi, podnesi: Supa.podnesi, vrati: Supa.vrati, odluka: Supa.odluka,
     odobri: Supa.odobri, trag: Supa.trag, arhiva: Supa.arhiva, aiOcjena: () => Supa.aiOcjena(false),
+    skolskiKalendar: Supa.skolskiKalendar,
   };
 })();
 if (typeof module !== 'undefined') module.exports = Api;

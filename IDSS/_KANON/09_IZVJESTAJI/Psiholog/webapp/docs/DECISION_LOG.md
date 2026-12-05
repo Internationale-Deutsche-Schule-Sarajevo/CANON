@@ -20,3 +20,10 @@ Odluke označene **OTVORENO** traže potvrdu direktora i/ili psihologa.
 
 ## Ograničenja testiranja
 Stvarni Supabase i Gemini nisu dostupni iz razvojnog okruženja. Baza je testirana na lokalnom PostgreSQL-u 16, preglednik na stvarnoj lokalnoj bazi uz presretanje mrežnih poziva; AI funkcija uz lažni Gemini.
+
+## Paket A stres-testa i školski kalendar (05.12.2026.)
+| # | Odluka | Razlog | Status |
+|---|---|---|---|
+| P-14 | `dijelovi/07_zastita.sql` (N-4): revizorski trag, snimci i izvještaji ne mogu se isprazniti naredbom TRUNCATE (UPDATE/DELETE su već bili zabranjeni). | Isto kao Pedagog; zaštita historije i od greške u SQL Editoru. | Usvojeno (D: „Da, pripremi paket A“) |
+| P-15 | `dijelovi/06_kalendar.sql`: školski kalendar 2026/2027 za IDSS i IDSS predškolsku grupu (74 stavke) u `psih.kalendar`, čitanje kroz `public.idss_psih_kalendar()`; ekran „Školski kalendar“. Neradni su samo praznici (12 datuma u `psih.neradni_dani`, postojeći unosi se ne mijenjaju); raspusti i stručno usavršavanje ne pomjeraju rokove. Rješava i P-11 za ovu školsku godinu. | Odluka direktora 05.12.2026.; isti praznici u sve tri aplikacije (S-2 stres-testa). | Usvojeno |
+| P-16 | Klijent (N-3): znak NUL se uklanja iz teksta prije slanja; testovi bez Linux-specifičnih naredbi (`tests/reset.sh`, `tests/lib.py`). | Stres-test: NUL je rušio spremanje općom greškom. | Usvojeno |

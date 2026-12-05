@@ -2,11 +2,13 @@
 """Paralelni zahtjevi nad pravom bazom: pri istoj reviziji smije uspjeti samo jedan; nema duplikata ni grešaka servera."""
 import json, subprocess, concurrent.futures as cf, os, tempfile, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-subprocess.run(['./reset.sh'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-TMP = tempfile.mkdtemp(); os.chmod(TMP, 0o755)
+subprocess.run(['bash', './reset.sh'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+TMP = tempfile.mkdtemp()
+PSQL = os.environ.get('PSQL', 'psql')   # veza kroz PGHOST/PGPORT/PGUSER/PGPASSWORD
 def psql(sql, tag):
-    f = os.path.join(TMP, tag + '.sql'); open(f, 'w').write(sql); os.chmod(f, 0o644)
-    r = subprocess.run(['su', 'postgres', '-c', f'psql -qAt -d idss_test -v ON_ERROR_STOP=1 -f {f}'], capture_output=True, text=True)
+    f = os.path.join(TMP, tag + '.sql'); open(f, 'w', encoding='utf-8').write(sql)
+    r = subprocess.run([PSQL, '-X', '-qAt', '-d', 'idss_test', '-v', 'ON_ERROR_STOP=1', '-f', f], capture_output=True, text=True,
+                       encoding='utf-8', env={**os.environ, 'PGCLIENTENCODING': 'UTF8'})
     return (r.stdout + r.stderr).strip()
 fx = json.dumps(json.load(open('fixtures/potpun.json'), ), ensure_ascii=False).replace('2026-09-', '2026-10-').replace("'", "''")
 psql("""create schema if not exists t;

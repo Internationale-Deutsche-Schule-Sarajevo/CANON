@@ -97,6 +97,7 @@ const UI = (() => {
     { kod: 'preporuke', t: 'Preporuke i mjere', uloge: ['lider', 'direktor'] },
     { kod: 'rizici', t: 'Rizici', uloge: ['lider', 'direktor'] },
     { kod: 'kalendar', t: 'Kalendar', uloge: ['lider', 'direktor'] },
+    { kod: 'skolski', t: 'Školski kalendar', uloge: ['lider', 'direktor'] },
     { kod: 'arhiva', t: 'Arhiva izvještaja', uloge: ['lider', 'direktor'] },
     { kod: 'pregledi', t: 'Pregledi 30/90/180', uloge: ['lider', 'direktor'] },
     { kod: 'admin', t: 'Administracija', uloge: ['admin', 'lider', 'direktor'] }
@@ -133,7 +134,7 @@ const UI = (() => {
     const ekrani = { pocetna: ekranPocetna, izvjestaj: UI.ekranIzvjestaj, idss: Moduli.ekranUstanova('IDSS'), imh: Moduli.ekranUstanova('IMH'),
       harmonizacija: Moduli.ekranHarmonizacija, mentorstvo: Moduli.ekranMentorstvo, radionice: Moduli.ekranRadionice,
       potencijali: Moduli.ekranPotencijali, tranzicije: Moduli.ekranTranzicije, preporuke: Moduli.ekranPreporuke,
-      rizici: Moduli.ekranRizici, kalendar: ekranKalendar, arhiva: ekranArhiva, pregledi: Moduli.ekranPregledi, admin: ekranAdmin };
+      rizici: Moduli.ekranRizici, kalendar: ekranKalendar, skolski: ekranSkolskiKalendar, arhiva: ekranArhiva, pregledi: Moduli.ekranPregledi, admin: ekranAdmin };
     Promise.resolve(ekrani[kabinet](glavni)).catch(g => {
       if (g && g.kod === 'SESIJA_ISTEKLA') { Api.odjava(); ekranPrijava(g.poruka); return; }
       glavni.replaceChildren(el('div', { klasa: 'poruka greska', tekst: (g && g.poruka) || 'Došlo je do greške pri učitavanju ekrana.' })); });
@@ -226,18 +227,23 @@ const UI = (() => {
   /* ---------- KALENDAR ---------- */
   async function ekranKalendar(glavni) {
     trenutniPeriod();
-    const [akt, sesije, rad, prep] = await Promise.all([
+    const [akt, sesije, rad, prep, skola] = await Promise.all([
       Api.izvjestaj(stanje.godina, stanje.mjesec),
       Api.registar('mentorske_sesije'),
       Api.registar('radionice'),
-      Api.registar('preporuke')
+      Api.registar('preporuke'),
+      Api.skolskiKalendar()
     ]);
+    const skolske = skola.ok ? skola.stavke : [];
     const aktivnosti = (akt.ok ? akt.aktivnosti : []);
     const g = stanje.godina, m = stanje.mjesec;
     const prvi = new Date(g, m - 1, 1);
     const pocetak = new Date(prvi); pocetak.setDate(1 - ((prvi.getDay() + 6) % 7));
-    const neradni = [];
-    const rok = L.rokPodnosenja(g, m, stanje.postavke.rok_dan_sljedeceg_mjeseca || 5, neradni);
+    const neradni = SkolskiKalendar.neradniDani(skolske).map(datum => ({ datum }));   // 008: rok se prikazuje kao na serveru (praznici pomjeraju rok)
+    // rok koji pada u prikazanom mjesecu: izvještaj za prethodni mjesec (ranije se računao rok za izvještaj ovog mjeseca,
+    // koji pada u sljedećem mjesecu, pa se oznaka roka nikad nije vidjela — 05.12.2026.)
+    const pg = m === 1 ? g - 1 : g, pm = m === 1 ? 12 : m - 1;
+    const rok = L.rokPodnosenja(pg, pm, stanje.postavke.rok_dan_sljedeceg_mjeseca || 5, neradni);
     const dani = [];
     for (let i = 0; i < 42; i++) { const d = new Date(pocetak); d.setDate(pocetak.getDate() + i); dani.push(d); }
     const celije = dani.map(d => {
@@ -253,7 +259,9 @@ const UI = (() => {
         stavke.push(el('div', { klasa: 'stavka real', tekst: 'Radionica: ' + rr.tema }));
       for (const p of (prep.podaci || [])) if (p.rok && L.iso(L.noviDatum(p.rok)) === di)
         stavke.push(el('div', { klasa: 'stavka rok', tekst: 'Rok preporuke: ' + p.oblast }));
-      if (di === rok) stavke.push(el('div', { klasa: 'stavka rok', tekst: 'ROK: mjesečni izvještaj' }));
+      if (di === rok) stavke.push(el('div', { klasa: 'stavka rok', tekst: `ROK: izvještaj za ${L.MJESECI[pm - 1].toLowerCase()}` }));
+      for (const s of SkolskiKalendar.naDan(skolske, di))
+        stavke.push(el('div', { klasa: 'stavka skola ' + (SkolskiKalendar.VRSTE[s.vrsta] || {}).k, tekst: `${s.naziv} (${s.ustanova === 'IMH' ? 'IMH' : s.ustanova === 'IDSS' ? 'IDSS' : 'IDSS predšk.'})` }));
       return el('div', { klasa: 'kal-dan' + (L.danOdmora(d) ? ' vikend' : '') },
         el('div', { klasa: 'n', tekst: d.getDate() }), ...stavke);
     });
@@ -264,6 +272,13 @@ const UI = (() => {
           ...['Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub', 'Ned'].map(n => el('div', { klasa: 'podnaslov', tekst: n })),
           ...celije))
     );
+  }
+
+  /* ---------- ŠKOLSKI KALENDAR (008: IDSS, IDSS predškolska grupa i vrtić IMH) ---------- */
+  async function ekranSkolskiKalendar(glavni) {
+    const r = await Api.skolskiKalendar();
+    if (!r.ok) throw r;
+    SkolskiKalendar.prikazi(glavni, r);
   }
 
   /* ---------- ARHIVA ---------- */

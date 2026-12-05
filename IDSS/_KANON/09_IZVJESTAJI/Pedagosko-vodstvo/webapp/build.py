@@ -10,7 +10,7 @@ KLJUC = ('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6I
          'LCJpYXQiOjE3OTE5MTUwMjgsImV4cCI6MjEwNzQ5MTAyOH0.heAD1dBGnagNd98Np0HuiBE-FEWHXBiDeVZnfHmmOzE')
 ap = argparse.ArgumentParser(); ap.add_argument('--url', default=URL); ap.add_argument('--kljuc', default=KLJUC); ap.add_argument('--out')
 a = ap.parse_args()
-js = '\n'.join((s / f).read_text(encoding='utf-8') for f in ['profil.js', 'logika.js', 'api.js', 'ui_osnova.js', 'ui_izvjestaj.js', 'ui_moduli.js'])
+js = '\n'.join((s / f).read_text(encoding='utf-8') for f in ['profil.js', 'logika.js', 'api.js', 'kalendar_skola.js', 'ui_osnova.js', 'ui_izvjestaj.js', 'ui_moduli.js'])
 js = js.replace('</script', '<\\/script')
 frame = "if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.self.location}catch(e){}}"
 cfg = ''

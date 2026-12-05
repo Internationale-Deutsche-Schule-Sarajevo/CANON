@@ -5,7 +5,9 @@
 # Slojevi:
 #   1. Statika: node --check za src/*.js; build u privremenu datoteku i poređenje s index.html.
 #   2. Baza (lokalni PostgreSQL, SAMO sintetički podaci; baza se pravi iznova):
-#        10_tok.sql, 20_kpi.sql (psql), 30_tok.py (tok izvještaja), 40_napad.py (prava i napadi).
+#        10_tok.sql, 20_kpi.sql (psql), 30_tok.py (tok izvještaja), 40_napad.py (prava i napadi),
+#        50_zastita.py (nepromjenjivost u bazi, veličina, provjera unosa: migracija 007),
+#        60_kalendar.py (školski kalendar sve tri ustanove: migracija 008).
 #      Postavke: PSQL=<putanja do psql>, PGHOST, PGPORT, PGUSER, PGPASSWORD (zadano 'pg'), PV_TEST_DB (zadano pv_test).
 #   3. Preglednik: tests/e2e/tok.py (Playwright + Chromium) nad istom lokalnom bazom.
 #   PYTHON=<putanja do pythona> bira interpreter (zadano python3, pa python).
@@ -37,6 +39,8 @@ if "$PSQL" --version >/dev/null 2>&1; then
   done
   "$PY" tests/30_tok.py || fail=1
   "$PY" tests/40_napad.py || fail=1
+  "$PY" tests/50_zastita.py || fail=1
+  "$PY" tests/60_kalendar.py || fail=1
 else
   echo "NOT RUN  psql nije dostupan (postavite PSQL=<putanja do psql> i podatke o lokalnoj bazi)"
 fi
